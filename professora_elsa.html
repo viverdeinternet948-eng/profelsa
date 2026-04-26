@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Prof.ª Elsa — Docente IMETRO</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink: #1a1a2e; --cream: #f8f5ef; --gold: #c9a84c;
+    --gold-light: #e8d5a3; --terracotta: #c0583a; --sage: #5a7a6a;
+    --muted: #7a7a8a; --card-bg: #ffffff; --border: #e2ddd5;
+  }
+  * { margin:0; padding:0; box-sizing:border-box; }
+  html { scroll-behavior:smooth; }
+  body { font-family:'DM Sans',sans-serif; background:var(--cream); color:var(--ink); overflow-x:hidden; }
+
+  nav {
+    position:fixed; top:0; left:0; right:0; z-index:100;
+    background:rgba(248,245,239,.93); backdrop-filter:blur(12px);
+    border-bottom:1px solid var(--border);
+    display:flex; align-items:center; justify-content:space-between;
+    padding:0 5vw; height:64px;
+  }
+  .nav-logo { font-family:'Playfair Display',serif; font-size:1.1rem; color:var(--ink); text-decoration:none; }
+  .nav-logo span { color:var(--gold); }
+  nav ul { list-style:none; display:flex; gap:2rem; }
+  nav a { text-decoration:none; font-size:.85rem; font-weight:500; letter-spacing:.06em; text-transform:uppercase; color:var(--muted); transition:color .2s; position:relative; padding-bottom:2px; }
+  nav a::after { content:''; position:absolute; bottom:0; left:0; width:0; height:1.5px; background:var(--gold); transition:width .3s; }
+  nav a:hover { color:var(--ink); }
+  nav a:hover::after { width:100%; }
+
+  section { padding:100px 5vw; }
+  section:not(#home) { border-top:1px solid var(--border); }
+  .section-label { font-size:.72rem; font-weight:500; letter-spacing:.14em; text-transform:uppercase; color:var(--gold); margin-bottom:.8rem; }
+  .section-title { font-family:'Playfair Display',serif; font-size:clamp(1.8rem,3.5vw,2.8rem); line-height:1.2; color:var(--ink); margin-bottom:2.5rem; }
+
+  /* HERO */
+  #home { min-height:100vh; display:flex; align-items:center; padding:100px 5vw 60px; position:relative; overflow:hidden; }
+  .hero-deco { position:absolute; right:-4vw; top:50%; transform:translateY(-50%); width:52vw; height:52vw; max-width:700px; max-height:700px; border-radius:50%; background:radial-gradient(circle at 40% 40%,var(--gold-light),transparent 70%); opacity:.4; pointer-events:none; }
+  .hero-deco2 { position:absolute; left:-8vw; bottom:-10vw; width:40vw; height:40vw; border-radius:50%; background:radial-gradient(circle,var(--sage),transparent 70%); opacity:.12; pointer-events:none; }
+  .hero-content { max-width:640px; position:relative; }
+  .hero-tag { display:inline-block; background:var(--gold); color:#fff; font-size:.72rem; font-weight:500; letter-spacing:.1em; text-transform:uppercase; padding:5px 14px; border-radius:20px; margin-bottom:1.4rem; animation:fadeUp .6s ease both; }
+  .hero-content h1 { font-family:'Playfair Display',serif; font-size:clamp(2.8rem,6vw,4.6rem); line-height:1.1; animation:fadeUp .7s .1s ease both; }
+  .hero-content h1 em { color:var(--gold); font-style:italic; }
+  .hero-subtitle { margin-top:1.2rem; font-size:1rem; color:var(--muted); line-height:1.75; animation:fadeUp .7s .2s ease both; }
+  .hero-cta { margin-top:2.2rem; display:flex; gap:1rem; flex-wrap:wrap; animation:fadeUp .7s .3s ease both; }
+  .btn { display:inline-block; padding:13px 28px; border-radius:6px; font-weight:500; font-size:.9rem; cursor:pointer; text-decoration:none; transition:all .25s; }
+  .btn-primary { background:var(--ink); color:var(--cream); }
+  .btn-primary:hover { background:var(--gold); color:#fff; transform:translateY(-2px); }
+  .btn-outline { border:1.5px solid var(--ink); color:var(--ink); }
+  .btn-outline:hover { background:var(--ink); color:var(--cream); transform:translateY(-2px); }
+
+  /* BIO */
+  .bio-grid { display:grid; grid-template-columns:1fr 1.5fr; gap:5vw; align-items:start; }
+  .bio-photo-wrap { position:relative; }
+  .bio-photo-frame { width:100%; aspect-ratio:4/5; border-radius:4px 60px 4px 60px; overflow:hidden; box-shadow:0 20px 60px rgba(0,0,0,.15); }
+  .bio-photo-frame img { width:100%; height:100%; object-fit:cover; object-position:center top; }
+  .bio-text p { line-height:1.85; color:#444; margin-bottom:1rem; }
+  .bio-stats { display:grid; grid-template-columns:repeat(3,1fr); gap:1rem; margin-top:2rem; }
+  .stat-box { background:var(--card-bg); border:1px solid var(--border); border-radius:10px; padding:1.2rem; text-align:center; transition:transform .2s,box-shadow .2s; }
+  .stat-box:hover { transform:translateY(-4px); box-shadow:0 8px 24px rgba(0,0,0,.08); }
+  .stat-num { font-family:'Playfair Display',serif; font-size:1.8rem; color:var(--gold); font-weight:700; }
+  .stat-label { font-size:.72rem; color:var(--muted); margin-top:.2rem; }
+  .timeline { margin-top:2rem; }
+  .tl-item { display:flex; gap:1rem; margin-bottom:1.5rem; }
+  .tl-dot { flex-shrink:0; width:12px; height:12px; background:var(--gold); border-radius:50%; margin-top:5px; position:relative; }
+  .tl-dot::before { content:''; position:absolute; top:12px; left:50%; transform:translateX(-50%); width:1.5px; height:calc(100% + 20px); background:var(--border); }
+  .tl-item:last-child .tl-dot::before { display:none; }
+  .tl-year { font-size:.75rem; color:var(--muted); font-weight:500; min-width:52px; margin-top:4px; }
+  .tl-title { font-weight:600; font-size:.92rem; }
+  .tl-sub { font-size:.8rem; color:var(--muted); margin-top:.2rem; }
+
+  /* DISCIPLINAS */
+  .disc-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(260px,1fr)); gap:1.4rem; }
+  .disc-card { background:var(--card-bg); border:1px solid var(--border); border-radius:12px; padding:1.8rem; transition:all .25s; cursor:pointer; position:relative; overflow:hidden; }
+  .disc-card::before { content:''; position:absolute; top:0; left:0; width:4px; height:100%; background:var(--gold); transform:scaleY(0); transform-origin:bottom; transition:transform .3s; }
+  .disc-card:hover { transform:translateY(-4px); box-shadow:0 12px 30px rgba(0,0,0,.08); border-color:var(--gold-light); }
+  .disc-card:hover::before { transform:scaleY(1); }
+  .disc-icon { font-size:2rem; margin-bottom:.8rem; }
+  .disc-name { font-weight:600; font-size:1.05rem; margin-bottom:.4rem; }
+  .disc-meta { font-size:.78rem; color:var(--muted); line-height:1.6; }
+
+  /* INVESTIGAÇÃO */
+  .inv-layout { display:grid; grid-template-columns:1fr 1.6fr; gap:5vw; align-items:start; }
+  .inv-block-title { font-family:'Playfair Display',serif; font-size:1.2rem; margin-bottom:1.2rem; }
+  .areas-list { list-style:none; }
+  .areas-list li { padding:1rem 1.2rem; border-left:3px solid var(--gold-light); margin-bottom:.8rem; background:var(--card-bg); border-radius:0 8px 8px 0; font-size:.9rem; transition:border-color .2s,padding-left .2s; }
+  .areas-list li:hover { border-color:var(--gold); padding-left:1.6rem; }
+  .pub-list { display:flex; flex-direction:column; gap:1rem; }
+  .pub-card { background:var(--card-bg); border:1px solid var(--border); border-radius:10px; padding:1.4rem; display:flex; gap:1rem; align-items:flex-start; transition:box-shadow .2s; cursor:pointer; }
+  .pub-card:hover { box-shadow:0 6px 20px rgba(0,0,0,.08); }
+  .pub-year { flex-shrink:0; width:48px; height:48px; background:var(--ink); color:var(--gold); border-radius:8px; display:flex; align-items:center; justify-content:center; font-family:'Playfair Display',serif; font-size:1rem; font-weight:700; }
+  .pub-title { font-weight:500; font-size:.9rem; margin-bottom:.3rem; }
+  .pub-venue { font-size:.78rem; color:var(--muted); }
+  .pub-type { display:inline-block; margin-top:.5rem; padding:2px 9px; border-radius:20px; font-size:.68rem; font-weight:600; letter-spacing:.04em; text-transform:uppercase; }
+  .type-artigo { background:#e8f4f8; color:#2980b9; }
+  .type-livro { background:#fef6e4; color:#c9a84c; }
+  .type-comunicacao { background:#f0f8f0; color:#27ae60; }
+  .empty-note { color:var(--muted); font-size:.9rem; font-style:italic; padding:1.2rem; background:var(--card-bg); border:1px dashed var(--border); border-radius:10px; }
+
+  /* EVENTOS */
+  .events-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(300px,1fr)); gap:1.4rem; }
+  .event-card { background:var(--card-bg); border:1px solid var(--border); border-radius:12px; overflow:hidden; transition:transform .25s,box-shadow .25s; cursor:pointer; }
+  .event-card:hover { transform:translateY(-5px); box-shadow:0 12px 32px rgba(0,0,0,.1); }
+  .event-header { padding:1rem 1.4rem; display:flex; justify-content:space-between; align-items:center; }
+  .event-header.conf { background:linear-gradient(135deg,var(--ink),#2d2d4e); color:#fff; }
+  .event-header.semi { background:linear-gradient(135deg,var(--sage),#3d5a4a); color:#fff; }
+  .event-header.work { background:linear-gradient(135deg,var(--terracotta),#8b3a24); color:#fff; }
+  .event-type-badge { font-size:.65rem; font-weight:600; letter-spacing:.1em; text-transform:uppercase; background:rgba(255,255,255,.2); padding:3px 10px; border-radius:20px; }
+  .event-year { font-family:'Playfair Display',serif; font-size:1.4rem; font-weight:700; }
+  .event-body { padding:1.2rem 1.4rem; }
+  .event-name { font-weight:600; font-size:.95rem; margin-bottom:.4rem; }
+  .event-loc { font-size:.8rem; color:var(--muted); }
+  .event-role { display:inline-block; margin-top:.8rem; font-size:.73rem; font-weight:500; color:var(--gold); border-bottom:1px dashed var(--gold-light); }
+
+  /* HOBBIES */
+  .hobbies-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(200px,1fr)); gap:1.2rem; }
+  .hobby-card { background:var(--card-bg); border:1px solid var(--border); border-radius:16px; padding:2rem 1.4rem; text-align:center; transition:all .25s; cursor:pointer; position:relative; overflow:hidden; }
+  .hobby-card::after { content:''; position:absolute; inset:0; background:linear-gradient(135deg,var(--gold-light),transparent); opacity:0; transition:opacity .3s; }
+  .hobby-card:hover { transform:translateY(-6px); box-shadow:0 14px 36px rgba(0,0,0,.1); }
+  .hobby-card:hover::after { opacity:.15; }
+  .hobby-emoji { font-size:2.8rem; margin-bottom:.8rem; display:block; }
+  .hobby-name { font-weight:600; font-size:.95rem; }
+  .hobby-desc { font-size:.78rem; color:var(--muted); margin-top:.4rem; line-height:1.5; }
+
+  footer { background:var(--ink); color:rgba(255,255,255,.6); padding:3rem 5vw; text-align:center; border-top:3px solid var(--gold); }
+  footer .f-name { font-family:'Playfair Display',serif; font-size:1.4rem; color:var(--gold-light); margin-bottom:.4rem; }
+  footer .f-inst { font-size:.85rem; margin-bottom:1.2rem; }
+  footer .f-links { display:flex; gap:1.4rem; justify-content:center; flex-wrap:wrap; }
+  footer a { color:rgba(255,255,255,.5); text-decoration:none; font-size:.8rem; letter-spacing:.06em; text-transform:uppercase; transition:color .2s; }
+  footer a:hover { color:var(--gold); }
+  footer .f-copy { margin-top:1.6rem; font-size:.72rem; opacity:.4; }
+
+  @keyframes fadeUp { from{opacity:0;transform:translateY(24px)} to{opacity:1;transform:translateY(0)} }
+  @media(max-width:768px){ .bio-grid,.inv-layout{grid-template-columns:1fr} .bio-stats{grid-template-columns:repeat(3,1fr)} }
+  @media(max-width:480px){ nav ul{display:none} .bio-stats{grid-template-columns:1fr 1fr} }
+</style>
+</head>
+<body>
+
+<nav>
+  <a href="#home" class="nav-logo">Prof.ª <span>Elsa</span></a>
+  <ul>
+    <li><a href="#bio">Bio</a></li>
+    <li><a href="#disciplinas">Disciplinas</a></li>
+    <li><a href="#investigacao">Investigação</a></li>
+    <li><a href="#eventos">Eventos</a></li>
+    <li><a href="#hobbies">Hobbies</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section id="home">
+  <div class="hero-deco"></div>
+  <div class="hero-deco2"></div>
+  <div class="hero-content">
+    <span class="hero-tag">IMETRO · Docente</span>
+    <h1>Prof.ª <em>Elsa</em><br>— Engenheira &amp; Docente</h1>
+    <p class="hero-subtitle">
+      Licenciada em Engenharia Electrotécnica · Mestre em Segurança da Informação<br>
+      Docente e Investigadora em Electrónica &amp; Automação no IMETRO, Luanda.
+    </p>
+    <div class="hero-cta">
+      <a href="#bio" class="btn btn-primary">Conhecer o Percurso</a>
+      <a href="#investigacao" class="btn btn-outline">Ver Publicações</a>
+    </div>
+  </div>
+</section>
+
+<!-- BIO -->
+<section id="bio">
+  <p class="section-label">01 — Biografia</p>
+  <div class="bio-grid">
+    <div class="bio-photo-wrap">
+      <div class="bio-photo-frame">
+        <img id="elsa-photo" src="" alt="Professora Elsa">
+      </div>
+    </div>
+    <div class="bio-text">
+      <h2 class="section-title">Formação &amp; Percurso</h2>
+      <p>
+        A Professora Elsa é docente no Instituto de Metrologia (IMETRO), em Luanda, Angola. É Licenciada em Engenharia Electrotécnica e Mestre em Segurança da Informação, formação que lhe confere uma base técnica sólida e multidisciplinar.
+      </p>
+      <p>
+        Dedica-se com rigor e paixão ao ensino das cadeiras de Sistemas Operativos, Sistemas Digitais e Arquitectura de Computadores, contribuindo activamente para a formação de engenheiros angolanos de referência.
+      </p>
+      <p>
+        A sua investigação foca-se nas áreas de Electrónica e Automação, onde tem produzido contribuições académicas relevantes para a comunidade científica nacional.
+      </p>
+
+      <div class="bio-stats">
+        <div class="stat-box">
+          <div class="stat-num">2</div>
+          <div class="stat-label">Formações</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-num">3</div>
+          <div class="stat-label">Disciplinas</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-num">2</div>
+          <div class="stat-label">Áreas Invest.</div>
+        </div>
+      </div>
+
+      <div class="timeline">
+        <div class="tl-item">
+          <div class="tl-dot"></div>
+          <div class="tl-year">Mestre</div>
+          <div>
+            <div class="tl-title">Mestrado em Segurança da Informação</div>
+            <div class="tl-sub">Pós-graduação em Cibersegurança e Protecção de Sistemas</div>
+          </div>
+        </div>
+        <div class="tl-item">
+          <div class="tl-dot"></div>
+          <div class="tl-year">Lic.</div>
+          <div>
+            <div class="tl-title">Licenciatura em Engenharia Electrotécnica</div>
+            <div class="tl-sub">Engenharia Eléctrica, Electrónica e Automação</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- DISCIPLINAS -->
+<section id="disciplinas">
+  <p class="section-label">02 — Unidades Curriculares</p>
+  <h2 class="section-title">Disciplinas Leccionadas</h2>
+  <div class="disc-grid">
+    <div class="disc-card">
+      <div class="disc-icon">🖥️</div>
+      <div class="disc-name">Sistemas Operativos</div>
+      <div class="disc-meta">Gestão de processos, memória, sistemas de ficheiros e scheduling. Fundamentos do funcionamento interno dos sistemas computacionais modernos.</div>
+    </div>
+    <div class="disc-card">
+      <div class="disc-icon">⚡</div>
+      <div class="disc-name">Sistemas Digitais</div>
+      <div class="disc-meta">Álgebra de Boole, circuitos combinatórios e sequenciais, portas lógicas, flip-flops e projecto de sistemas digitais.</div>
+    </div>
+    <div class="disc-card">
+      <div class="disc-icon">🔧</div>
+      <div class="disc-name">Arquitectura de Computadores</div>
+      <div class="disc-meta">Organização da CPU, memória, barramentos, conjunto de instruções e pipelines. Da lógica digital ao computador completo.</div>
+    </div>
+  </div>
+</section>
+
+<!-- INVESTIGAÇÃO -->
+<section id="investigacao">
+  <p class="section-label">03 — Produção Científica</p>
+  <h2 class="section-title">Investigação</h2>
+  <div class="inv-layout">
+    <div>
+      <p class="inv-block-title">Áreas de Investigação</p>
+      <ul class="areas-list">
+        <li>⚡ Electrónica Analógica e Digital</li>
+        <li>🤖 Automação Industrial e Controlo</li>
+        <li>🔌 Sistemas Embebidos</li>
+        <li>🛠️ Instrumentação Electrónica</li>
+      </ul>
+    </div>
+    <div>
+      <p class="inv-block-title">Publicações Científicas</p>
+      <div class="pub-list">
+        <div class="pub-card">
+          <div class="pub-year">24</div>
+          <div>
+            <div class="pub-title">Automação de Processos Industriais com Sistemas Embebidos de Baixo Custo</div>
+            <div class="pub-venue">Revista Angolana de Engenharia e Tecnologia</div>
+            <span class="pub-type type-artigo">Artigo</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EVENTOS -->
+<section id="eventos">
+  <p class="section-label">04 — Participação Académica</p>
+  <h2 class="section-title">Eventos &amp; Conferências</h2>
+  <p class="empty-note">Em construção — os eventos serão adicionados brevemente.</p>
+</section>
+
+<!-- HOBBIES -->
+<section id="hobbies">
+  <p class="section-label">05 — Lado Pessoal</p>
+  <h2 class="section-title">Interesses &amp; Hobbies</h2>
+  <div class="hobbies-grid">
+    <div class="hobby-card">
+      <span class="hobby-emoji">📖</span>
+      <div class="hobby-name">Leitura</div>
+      <div class="hobby-desc">Apaixonada por livros de desenvolvimento pessoal e literatura científica</div>
+    </div>
+    <div class="hobby-card">
+      <span class="hobby-emoji">🎵</span>
+      <div class="hobby-name">Música</div>
+      <div class="hobby-desc">Aprecia a riqueza da música angolana — Semba e Kizomba</div>
+    </div>
+    <div class="hobby-card">
+      <span class="hobby-emoji">✈️</span>
+      <div class="hobby-name">Viagens</div>
+      <div class="hobby-desc">Explorar novas culturas e ganhar perspectivas diferentes do mundo</div>
+    </div>
+    <div class="hobby-card">
+      <span class="hobby-emoji">🍽️</span>
+      <div class="hobby-name">Gastronomia</div>
+      <div class="hobby-desc">Culinária angolana e a descoberta de novos sabores</div>
+    </div>
+    <div class="hobby-card">
+      <span class="hobby-emoji">👩‍💻</span>
+      <div class="hobby-name">Tecnologia</div>
+      <div class="hobby-desc">Acompanhar as últimas tendências em electrónica e inovação digital</div>
+    </div>
+    <div class="hobby-card">
+      <span class="hobby-emoji">🌿</span>
+      <div class="hobby-name">Natureza</div>
+      <div class="hobby-desc">Passeios ao ar livre e contacto com a natureza angolana</div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="f-name">Professora Elsa</div>
+  <div class="f-inst">Instituto de Metrologia — IMETRO · Luanda, Angola</div>
+  <div class="f-links">
+    <a href="#bio">Bio</a>
+    <a href="#disciplinas">Disciplinas</a>
+    <a href="#investigacao">Investigação</a>
+    <a href="#eventos">Eventos</a>
+    <a href="#hobbies">Hobbies</a>
+  </div>
+  <div class="f-copy">© 2025 · Website desenvolvido no âmbito da disciplina de Projecto de Sistemas · IMETRO</div>
+</footer>
+
+<script>
+  document.getElementById('elsa-photo').src = 'data:image/jpeg;base64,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';
+
+  const sections = document.querySelectorAll('section[id]');
+  const links = document.querySelectorAll('nav a');
+  window.addEventListener('scroll', () => {
+    let cur = '';
+    sections.forEach(s => { if(window.scrollY >= s.offsetTop - 80) cur = s.id; });
+    links.forEach(l => { l.style.color = l.getAttribute('href')==='#'+cur ? 'var(--ink)' : ''; });
+  });
+
+  const obs = new IntersectionObserver(entries => {
+    entries.forEach(e => { if(e.isIntersecting){ e.target.style.opacity='1'; e.target.style.transform='translateY(0)'; } });
+  }, {threshold:0.1});
+  document.querySelectorAll('.disc-card,.pub-card,.event-card,.hobby-card,.stat-box').forEach(el => {
+    el.style.opacity='0'; el.style.transform='translateY(20px)';
+    el.style.transition='opacity .5s ease,transform .5s ease';
+    obs.observe(el);
+  });
+</script>
+</body>
+</html>
